@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:provider/provider.dart";
+import "package:stateman/counter_model.dart";
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -23,8 +25,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Builder(
-      builder: (context){
+    return Consumer<CounterModel>(
+      builder: (context, value, child) {
         return Scaffold(
           appBar: AppBar(
             // TRY THIS: Try changing the color here to a specific color (to
@@ -56,7 +58,7 @@ class _MyHomePageState extends State<MyHomePage> {
               children: [
                 const Text('You have pushed the button this many times:'),
                 Text(
-                  style: Theme.of(context).textTheme.headlineMedium
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ],
             ),
@@ -67,7 +69,6 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         );
       }
-    ); 
-    
+    );
   }
 }
